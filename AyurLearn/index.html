@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" class="prototype-inline-style-1">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>AyurLearn: Garbha Samhita – Verse Study Platform</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    window.AYUR_PAGE = { base: "", view: "dashboard", slokaId: null };
+  </script>
+</head>
+<body>
+  <div class="app-container">
+  <!-- Full App Container -->
+  <div class="app-container">
+
+    <!-- Top Sticky Header & Navigation -->
+    <header class="prototype-inline-style-2">
+      <div class="brand" onclick="navigate(state.role === 'admin' ? 'admin-home' : 'dashboard')">
+        <div class="brand-om">ॐ</div>
+        <div class="brand-info">
+          <h1>AyurLearn</h1>
+          <small>Sanskrit Samhita Educational Platform</small>
+        </div>
+      </div>
+
+      <!-- Right-Aligned Navigation & Auth Actions -->
+      <div class="header-actions">
+        <nav class="web-nav-links prototype-inline-style-3" id="webNavLinks">
+          <div class="nav-dropdown" id="modulesDropdown">
+            <button type="button" class="web-nav-item nav-dropdown-toggle" id="navModulesBtn" aria-haspopup="true"
+              aria-expanded="false" onclick="toggleModulesDropdown(event)">
+              <span id="navModulesLabel">📚 Modules</span>
+              <span class="nav-dropdown-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div class="nav-dropdown-menu" id="modulesDropdownMenu" role="menu" aria-labelledby="navModulesBtn">
+              <div class="nav-dropdown-header">Core Study Modules</div>
+              <button type="button" class="web-nav-item nav-dropdown-item" id="navLinkTopic1" role="menuitem"
+                onclick="selectModuleFromNav('topic-1')">
+                <span class="nav-dropdown-item-icon">🌿</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 1: Garbha</span>
+                  <span class="nav-dropdown-item-sub">Garbha Sharira · 5 Verses</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-4" id="navLinkTopic2" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🦴</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 2: Asthi 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+              <button type="button" class="web-nav-item nav-dropdown-item prototype-inline-style-5" id="navLinkTopic3" role="menuitem"
+                disabled aria-disabled="true" style="opacity:0.62; cursor:not-allowed;">
+                <span class="nav-dropdown-item-icon">🎯</span>
+                <span class="nav-dropdown-item-text">
+                  <span class="nav-dropdown-item-title">Module 3: Marma 🔒</span>
+                  <span class="nav-dropdown-item-sub">Coming Soon</span>
+                </span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="web-nav-item" id="navLinkDashboard" onclick="navigate('dashboard')">🏠 Dashboard</button>
+        </nav>
+        <button class="btn-nav prototype-inline-style-6" id="btnLogout" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <section class="view active" id="view-login">
+      <div class="page-hero-banner prototype-inline-style-7">
+        <div class="brand-om prototype-inline-style-8">ॐ</div>
+
+        <div id="authFeedback" class="prototype-inline-style-9"></div>
+
+        <h2 class="prototype-inline-style-10">AyurLearn Prototype</h2>
+        <p class="prototype-inline-style-11">
+          Explore the student prototype. No account or server connection is required.
+        </p>
+
+        <div class="prototype-inline-style-12">
+          <button type="button" class="btn btn-primary prototype-inline-style-13" onclick="demoLogin('student')">
+            Student Demo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: MAIN DASHBOARD (THREE MODULES)
+         ==================================================================== -->
+    <section class="view" id="view-dashboard">
+      <button class="btn-back prototype-inline-style-14" id="btnBackToAdminHomeDash" onclick="navigate('admin-home')">← Back to Administrator Workspace</button>
+      <!-- Welcome Hero Banner -->
+      <div class="page-hero-banner">
+        <div class="prototype-inline-style-15">
+          <div>
+            <div class="prototype-inline-style-16">
+              <span class="badge badge-maroon">Sharira Rachana · Paper 1</span>
+              <span class="badge badge-saffron" id="userRolePill">STUDENT PORTAL</span>
+            </div>
+            <h2 id="userGreeting" class="prototype-inline-style-17">Namaste, demo</h2>
+            <p class="prototype-inline-style-18">
+              Select an educational module below to begin classical Sanskrit recitation, mind maps, and interactive
+              study activities:
+            </p>
+          </div>
+        </div>
+
+        <!-- Overall Progress Bar -->
+        <div class="prototype-inline-style-19">
+          <div class="prototype-inline-style-20"
+           >
+            <span>Course Progress</span>
+            <span id="overallProgressText">0% Complete</span>
+          </div>
+          <div class="module-progress-bar prototype-inline-style-21">
+            <div class="module-progress-fill prototype-inline-style-22" id="overallProgressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section Header -->
+      <div class="prototype-inline-style-23"
+       >
+        <h3 class="prototype-inline-style-24">
+          <span>📚</span> Three Core Study Modules
+        </h3>
+        <span class="badge badge-saffron">Comprehensive Ayurveda Curriculum</span>
+      </div>
+
+      <!-- Modules Grid (FRONT AND CENTER) -->
+      <div class="modules-grid" id="modulesGrid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: MODULE 1 (GARBHA SHARIRA)
+         ==================================================================== -->
+
+    <section class="view" id="view-roles">
+      <button class="btn-back" id="btnBackFromRoles" onclick="navigate(state.role === 'admin' ? 'admin-home' : 'dashboard')">← Back to Dashboard</button>
+
+      <div class="page-hero-banner">
+        <h2>👥 User Roles, RBAC & Production Architecture</h2>
+        <p class="prototype-inline-style-38">
+          Role-Based Access Control and Production Infrastructure Specification:
+        </p>
+      </div>
+
+      <!-- Role Tabs -->
+      <div class="card">
+        <div class="prototype-inline-style-39">
+          <button class="btn-nav active" id="tabRoleStudent" onclick="switchRoleTab('student')">Student Role</button>
+          <button class="btn-nav" id="tabRoleTeacher" onclick="switchRoleTab('teacher')">Teacher Role</button>
+          <button class="btn-nav" id="tabRoleAdmin" onclick="switchRoleTab('admin')">Administrator Role</button>
+        </div>
+
+        <div id="roleTabContent">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW: ADMIN HOME (2-ICON CHOOSER: DASHBOARD & PORTAL)
+         ==================================================================== -->
+    <section class="view" id="view-admin-home">
+      <div class="card prototype-inline-style-40">
+        <h2 class="prototype-inline-style-41">🛡️ Administrator Workspace</h2>
+        <p class="prototype-inline-style-42">Choose where you would like to go:</p>
+        <div class="prototype-inline-style-43">
+          <button type="button" class="card prototype-inline-style-44" onclick="navigate('dashboard')"
+           >
+            <div class="prototype-inline-style-45">📚</div>
+            <div class="prototype-inline-style-46">Dashboard</div>
+            <div class="prototype-inline-style-47">Study Modules &amp; Shlokas</div>
+          </button>
+          <button type="button" class="card prototype-inline-style-48" onclick="navigate('roles')"
+           >
+            <div class="prototype-inline-style-49">🛡️</div>
+            <div class="prototype-inline-style-50">Portal</div>
+            <div class="prototype-inline-style-51">Add Users, Edit Shlokas, Assign Topics &amp; Progress</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="appModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card" id="modalCard">
+      <div class="prototype-inline-style-52">
+        <span class="badge badge-maroon" id="modalBadge">Detail</span>
+        <button onclick="closeModal()" class="prototype-inline-style-53"
+         >✕</button>
+      </div>
+      <h3 id="modalTitle" class="prototype-inline-style-54">Detail Title</h3>
+      <div id="modalBody" class="prototype-inline-style-55">Detail body text...
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Viewer (PC & Mobile) -->
+  <div class="img-fullscreen-overlay" id="imgFullscreenOverlay" role="dialog" aria-modal="true" aria-label="Full screen image viewer" onclick="if(event.target===this||event.target.id==='imgFsStage')closeImageFullscreen()">
+    <div class="img-fs-toolbar">
+      <div class="img-fs-title" id="imgFsTitle">Visual Summary</div>
+      <div class="img-fs-controls">
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(-0.25)" aria-label="Zoom out">−</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0)" id="imgFsZoomLabel" aria-label="Reset zoom">100%</button>
+        <button type="button" class="img-fs-btn" onclick="adjustImageFullscreenZoom(0.25)" aria-label="Zoom in">+</button>
+        <button type="button" class="img-fs-btn" onclick="toggleNativeImageFullscreen()" title="Toggle browser fullscreen" aria-label="Toggle browser fullscreen">⛶</button>
+        <button type="button" class="img-fs-btn close-btn" onclick="closeImageFullscreen()" aria-label="Close full screen">✕ Close</button>
+      </div>
+    </div>
+    <div class="img-fs-stage" id="imgFsStage">
+      <img id="imgFsImg" src="" alt="Full screen preview" ondblclick="adjustImageFullscreenZoom(imgFsZoom > 1.05 ? 0 : 0.75)">
+    </div>
+  </div>
+
+
+  <script src="js/main.js"></script>
+  <script src="js/navigation.js"></script>
+  
+  <script src="js/recitation.js"></script>
+</body>
+</html>
